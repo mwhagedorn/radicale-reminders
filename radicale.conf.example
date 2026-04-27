@@ -1,0 +1,16 @@
+[server]
+hosts = 127.0.0.1:5232
+ssl = False
+
+[auth]
+type = none
+
+[rights]
+type = owner_only
+
+[storage]
+# Use the full dotted import path — bypasses Radicale's internal type list
+type = radicale_storage_reminders.Storage
+
+[logging]
+level = warning

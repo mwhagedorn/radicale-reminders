@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "radicale-storage-reminders"
+version = "0.1.0"
+description = "Radicale v3 storage backend for Apple Reminders via CalDAV VTODO"
+requires-python = ">=3.11"
+dependencies = [
+    "radicale>=3.0",
+    "vobject>=0.9",
+]
+
+[project.optional-dependencies]
+# apple-reminders is macOS-only and not on PyPI.
+# Install on macOS: pip install git+https://github.com/luizribeiro/apple-reminders.git
+reminders = []
+test = [
+    "pytest>=8.0",
+    "caldav>=1.3",
+]
+
+[project.entry-points."radicale.storage"]
+reminders = "radicale_storage_reminders:Storage"
+
+[tool.hatch.build.targets.wheel]
+packages = ["radicale_storage_reminders"]
